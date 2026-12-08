@@ -1,0 +1,44 @@
+name: iPhone uygulamasini derle
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XcodeGen kur
+        run: brew install xcodegen
+
+      - name: Xcode projesini olustur
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Derle (imzasiz)
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project TelefonKamera.xcodeproj \
+            -target TelefonKamera \
+            -configuration Release \
+            -sdk iphoneos \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: IPA paketle
+        working-directory: ios
+        run: |
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/TelefonKamera.app Payload/
+          zip -qry TelefonKamera.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TelefonKamera-ipa
+          path: ios/TelefonKamera.ipa
