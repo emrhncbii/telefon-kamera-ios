@@ -1,0 +1,34 @@
+name: TelefonKamera
+options:
+  bundleIdPrefix: com.emirhan
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  TelefonKamera:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Telefon Kamera
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        NSCameraUsageDescription: Görüntüyü bilgisayara webcam olarak göndermek için kamera gerekiyor.
+        NSLocalNetworkUsageDescription: Bilgisayar Wi-Fi üzerinden kameraya bağlanabilsin diye yerel ağ izni gerekiyor.
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.emirhan.telefonkamera
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: "NO"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""
